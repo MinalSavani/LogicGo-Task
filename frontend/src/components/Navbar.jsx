@@ -29,16 +29,7 @@ const Navbar = ({ darkMode, setDarkMode }) => {
             <MagnifyingGlassIcon className="w-6 h-6" />
           </button>
 
-          <button
-            onClick={() => setDarkMode(!darkMode)}
-            className="p-2 hover:bg-gray-200 dark:hover:bg-gray-800 rounded"
-          >
-            {darkMode ? (
-              <SunIcon className="w-6 h-6 text-yellow-400" />
-            ) : (
-              <MoonIcon className="w-6 h-6" />
-            )}
-          </button>
+        
         </div>
       </nav>
 

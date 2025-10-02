@@ -1,30 +1,30 @@
 import React, { useState, useEffect } from "react";
 
 const ProductForm = ({ onClose, onSubmit, initialData }) => {
-  // Ensure default values are always strings
-  const [name, setName] = useState(initialData?.name || "");
-  const [price, setPrice] = useState(initialData?.price?.toString() || "");
-  const [category, setCategory] = useState(initialData?.category || "");
-  const [image, setImage] = useState(initialData?.image || "");
+  // State for form fields
+  const [name, setName] = useState("");
+  const [price, setPrice] = useState("");
+  const [category, setCategory] = useState("");
+  const [photo, setPhoto] = useState(""); // backend expects "photo"
 
-  // Update state if initialData changes (edit case)
+  // Fill form fields if editing (initialData exists)
   useEffect(() => {
     if (initialData) {
       setName(initialData.name || "");
       setPrice(initialData.price?.toString() || "");
       setCategory(initialData.category || "");
-      setImage(initialData.image || "");
+      setPhoto(initialData.photo || "");
     }
   }, [initialData]);
 
+  // Handle form submission
   const handleSubmit = (e) => {
     e.preventDefault();
-    // Ensure price is sent as number
     onSubmit({
       name,
       price: Number(price),
       category,
-      image,
+      photo, // send "photo" to backend
     });
   };
 
@@ -46,6 +46,7 @@ const ProductForm = ({ onClose, onSubmit, initialData }) => {
           className="w-full border p-2 rounded dark:bg-gray-700 dark:text-white"
           required
         />
+
         <input
           type="number"
           placeholder="Price"
@@ -54,6 +55,7 @@ const ProductForm = ({ onClose, onSubmit, initialData }) => {
           className="w-full border p-2 rounded dark:bg-gray-700 dark:text-white"
           required
         />
+
         <input
           type="text"
           placeholder="Category"
@@ -62,14 +64,27 @@ const ProductForm = ({ onClose, onSubmit, initialData }) => {
           className="w-full border p-2 rounded dark:bg-gray-700 dark:text-white"
           required
         />
+
         <input
           type="text"
-          placeholder="Image URL"
-          value={image}
-          onChange={(e) => setImage(e.target.value)}
+          placeholder="Photo URL"
+          value={photo}
+          onChange={(e) => setPhoto(e.target.value)}
           className="w-full border p-2 rounded dark:bg-gray-700 dark:text-white"
           required
         />
+
+        {/* Preview the current photo if it exists */}
+        {photo && (
+          <div className="mt-2">
+            <p className="text-sm text-gray-600 dark:text-gray-300">Preview:</p>
+            <img
+              src={photo}
+              alt="Preview"
+              className="w-full h-40 object-cover rounded border mt-1"
+            />
+          </div>
+        )}
 
         <div className="flex justify-between mt-4">
           <button
@@ -92,4 +107,3 @@ const ProductForm = ({ onClose, onSubmit, initialData }) => {
 };
 
 export default ProductForm;
-
