@@ -1,3 +1,5 @@
+Basic E-Commerce Product
+Catalog
 Getting Started
 ✅ Prerequisites
 This project requires the following:
