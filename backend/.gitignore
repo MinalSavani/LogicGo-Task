@@ -1,0 +1,15 @@
+# Ignore all log files
+*.log
+
+# Ignore the 'build' directory at the root
+/build
+
+# Ignore all 'node_modules' directories
+**/node_modules/
+
+# Ignore a specific file
+secrets.txt
+
+# Exclude an important log file from the general log ignore rule
+!important.log
+.env
